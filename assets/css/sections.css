@@ -165,7 +165,7 @@
 .cover-art__panel img {
   position: absolute;
   left: 50%;
-  bottom: -9%;
+  bottom: -16%;
   width: 96%;
   transform: translateX(-50%);
   filter:
