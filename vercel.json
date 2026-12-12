@@ -4,7 +4,12 @@
   "trailingSlash": false,
   "rewrites": [
     { "source": "/favicon.ico", "destination": "/favicons/favicon.ico" },
-    { "source": "/apple-touch-icon.png", "destination": "/favicons/apple-touch-icon.png" }
+    { "source": "/apple-touch-icon.png", "destination": "/favicons/apple-touch-icon.png" },
+    { "source": "/monitor", "destination": "/api/monitor-page" }
+  ],
+  "crons": [
+    { "path": "/api/cron/retention", "schedule": "17 21 * * *" },
+    { "path": "/api/cron/digest", "schedule": "23 3 * * 1" }
   ],
   "headers": [
     {
@@ -25,11 +30,26 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=(), ch-ua-model=(self), ch-ua-platform=(self), ch-ua-platform-version=(self)" },
+        { "key": "Accept-CH", "value": "Sec-CH-UA-Model, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version" },
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         }
+      ]
+    },
+    {
+      "source": "/(monitor|api/monitor/(.*)|api/monitor-page|assets/monitor/(.*))",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+        { "key": "Cache-Control", "value": "no-store, max-age=0" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
       ]
     }
   ]

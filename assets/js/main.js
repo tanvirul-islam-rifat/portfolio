@@ -19,6 +19,7 @@ import {
   initPlayerCard,
   initKickoff,
 } from "./modules/ui.js";
+import { initVisit } from "./modules/hello.js";
 
 // Content first, so it is there even if an effect fails.
 initProjects();
@@ -41,6 +42,7 @@ safe("copy email", initCopyEmail);
 safe("easel", initEasel);
 safe("player card", initPlayerCard);
 safe("kick-off", initKickoff);
+safe("visit", initVisit);
 
 let fired = 0;
 safe("neural net", () =>
