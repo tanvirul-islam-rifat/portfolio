@@ -1,0 +1,5 @@
+# Not needed on Vercel (there is no build step); keeps them off the public site.
+tests/
+scripts/
+eslint.config.js
+.env.example
